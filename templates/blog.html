@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Real Estate Blog | Madhu Sarkar | KW Advisors{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Blog</span></div>
+    <h1>Real Estate Insights</h1>
+    <p>Market trends, buyer tips, seller strategies, and neighborhood guides from Madhu's desk.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="blog-grid">
+      {% for post in posts %}
+      <a href="/blog/{{ post.slug }}" class="blog-card">
+        <div class="blog-card-img">
+          <img src="{{ post.image }}" alt="{{ post.title }}" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-category">{{ post.category }}</div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt }}</p>
+          <div class="blog-meta">
+            <span>{{ post.date }}</span>
+            <span>·</span>
+            <span>{{ post.read_time }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="section newsletter-section">
+  <div class="container newsletter-container">
+    <h2>Stay Ahead of the Market</h2>
+    <p>Get Madhu's monthly market report — neighborhood trends, new listings, and insider tips — delivered to your inbox.</p>
+
+    {% if newsletter_success %}
+    <div class="success-msg" role="status">Thank you for subscribing. Madhu's next market report will land in your inbox.</div>
+    {% else %}
+      {% if newsletter_rate_limited %}
+      <p class="form-error" role="alert">Too many attempts. Please try again in a few minutes.</p>
+      {% elif newsletter_error %}
+      <p class="form-error" role="alert">Enter a valid email address to subscribe.</p>
+      {% endif %}
+      <form class="newsletter-form" method="post" action="/newsletter" novalidate>
+        <label for="newsletter-email" class="visually-hidden">Email address</label>
+        <input type="email" id="newsletter-email" name="email" placeholder="Your email address" required>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="newsletter-hp-website">Leave this field empty</label>
+          <input type="text" id="newsletter-hp-website" name="hp_website" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="form_ts" value="{{ form_ts }}">
+
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+      <p class="form-privacy-note">By subscribing, you agree to receive email from Madhu Sarkar and to the <a href="/privacy-policy">Privacy Policy</a>. Unsubscribe anytime.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Bay Area Homes For Sale | Madhu Sarkar{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>Listings</span>
+    </div>
+    <h1>Bay Area Homes For Sale</h1>
+    <p>{{ total }} properties available across the Bay Area</p>
+  </div>
+</section>
+
+<div class="search-filter-bar">
+  <div class="container">
+    <form method="get" action="/listings">
+      <div class="filter-row">
+        <select name="area" class="filter-select" onchange="this.form.submit()">
+          <option value="all" {% if selected_area == 'all' %}selected{% endif %}>All Areas</option>
+          {% for a in areas %}
+          <option value="{{ a }}" {% if selected_area == a %}selected{% endif %}>{{ a }}</option>
+          {% endfor %}
+        </select>
+        <select name="beds" class="filter-select" onchange="this.form.submit()">
+          <option value="0">Any Beds</option>
+          <option value="2">2+ Beds</option>
+          <option value="3">3+ Beds</option>
+          <option value="4">4+ Beds</option>
+        </select>
+        <select name="max_price" class="filter-select" onchange="this.form.submit()">
+          <option value="10000000">Any Price</option>
+          <option value="1000000">Under $1M</option>
+          <option value="1500000">Under $1.5M</option>
+          <option value="2000000">Under $2M</option>
+          <option value="3000000">Under $3M</option>
+        </select>
+        <div class="listings-result-count">{{ total }} results</div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    {% if properties %}
+    <div class="properties-grid">
+      {% for p in properties %}
+      <a href="/listings/{{ p.id }}" class="property-card">
+        <div class="property-card-img">
+          <img src="{{ p.image }}" alt="{{ p.address }}" loading="lazy">
+          <span class="property-badge">{{ p.status }}</span>
+        </div>
+        <div class="property-card-body">
+          <div class="property-price">${{ "{:,.0f}".format(p.price) }}</div>
+          <div class="property-address">{{ p.address }}</div>
+          <div class="property-meta">
+            <div class="property-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              {{ p.beds }} Beds
+            </div>
+            <div class="property-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V11a6 6 0 0 1 12 0v2M3 22h18M3 11h18v11"/></svg>
+              {{ p.baths }} Baths
+            </div>
+            <div class="property-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              {{ "{:,.0f}".format(p.sqft) }} sqft
+            </div>
+            <div class="property-meta-item" style="margin-left:auto; color:#8B7355; font-size:0.78rem;">
+              {{ p.area }}
+            </div>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center; padding: 80px 0; color: var(--text-muted);">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto 20px; opacity:0.3;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <h3 style="margin-bottom:8px;">No listings found</h3>
+      <p>Try adjusting your filters to see more results.</p>
+      <a href="/listings" class="btn btn-outline" style="margin-top:20px;">Clear Filters</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Contact CTA -->
+<section class="list-banner">
+  <div class="container">
+    <h2>Can't Find Your Perfect Home?</h2>
+    <p>Madhu has access to off-market listings and upcoming inventory. Let's talk about what you're looking for.</p>
+    <a href="/contact" class="btn btn-white btn-lg">Contact Madhu</a>
+  </div>
+</section>
+{% endblock %}

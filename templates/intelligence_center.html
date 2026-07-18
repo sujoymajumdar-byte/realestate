@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% from "macros/cards.html" import stat_tile, pending_chart %}
+
+{% block title %}Intelligence Center | Homes by Madhu{% endblock %}
+{% block meta_description %}Verified market reporting with practical guidance for buyers and sellers, from weekly snapshots to regional and luxury market data.{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Intelligence Center</span></div>
+    <h1>Bay Area Intelligence Center</h1>
+    <p>Verified market reporting with practical guidance for buyers and sellers.</p>
+  </div>
+</section>
+
+<nav class="section-subnav" aria-label="Intelligence Center sections">
+  <div class="container section-subnav-inner">
+    <a href="#glance">Market at a Glance</a>
+    <a href="#weekly">Weekly Snapshot</a>
+    <a href="#monthly">Monthly Intelligence</a>
+    <a href="#luxury">Luxury Market</a>
+    <a href="#regional">Regional Dashboard</a>
+    <a href="#perspective">Madhu's Perspective</a>
+    <a href="#archive">Market Archive</a>
+    <a href="#buyer-view">Buyer View</a>
+    <a href="#seller-view">Seller View</a>
+  </div>
+</nav>
+
+<section class="section intel-status">
+  <div class="container">
+    <div class="development-note">
+      This Intelligence Center is built and ready for data. Every figure and chart below is an explicit
+      placeholder — no statistic on this page has been estimated, generated, or invented. Each section will
+      populate with real, sourced Bay Area market data as a verified feed is connected and Madhu's monthly
+      reporting is published.
+    </div>
+  </div>
+</section>
+
+<!-- 1. Market at a Glance -->
+<section class="section intel-section" id="glance" aria-labelledby="glance-title">
+  <div class="container">
+    <div class="section-heading section-heading--left">
+      <p class="eyebrow">Market at a Glance</p>
+      <h2 id="glance-title">This Month's Bay Area Snapshot</h2>
+      <p>A single view of the core indicators buyers and sellers check first.</p>
+    </div>
+    <div class="stat-tile-grid">
+      {% for stat in glance_stats %}
+        {{ stat_tile(stat.label, stat.value) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 2. Weekly Snapshot -->
+<section class="section intel-section intel-section--alt" id="weekly" aria-labelledby="weekly-title">
+  <div class="container">
+    <div class="section-heading section-heading--left">
+      <p class="eyebrow">Weekly Snapshot</p>
+      <h2 id="weekly-title">Week-over-Week Movement</h2>
+      <p>A rolling view of listing and pricing activity, updated weekly.</p>
+    </div>
+    {{ pending_chart('Weekly Snapshot chart') }}
+  </div>
+</section>
+
+<!-- 3. Monthly Intelligence -->
+<section class="section intel-section" id="monthly" aria-labelledby="monthly-title">
+  <div class="container">
+    <div class="section-heading section-heading--left">
+      <p class="eyebrow">Monthly Intelligence</p>
+      <h2 id="monthly-title">Madhu's Monthly Market Report</h2>
+      <p>An in-depth monthly read on pricing, absorption, and what changed since last month.</p>
+    </div>
+    {{ pending_chart('Monthly Intelligence chart') }}
+    <div class="intel-report-placeholder">
+      <p>The first monthly report will be published here once verified market data is connected.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Luxury Market -->
+<section class="section intel-section intel-section--alt" id="luxury" aria-labelledby="luxury-title">
+  <div class="container">
+    <div class="section-heading section-heading--left">
+      <p class="eyebrow">Luxury Market</p>
+      <h2 id="luxury-title">The $2M+ Segment</h2>
+      <p>Dedicated reporting for the Peninsula and Silicon Valley luxury market.</p>
+    </div>
+    <div class="stat-tile-grid">
+      {% for stat in luxury_stats %}
+        {{ stat_tile(stat.label, stat.value) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. Regional Dashboard -->
+<section class="section intel-section" id="regional" aria-labelledby="regional-title">
+  <div class="container">
+    <div class="section-heading section-heading--left">
+      <p class="eyebrow">Regional Dashboard</p>
+      <h2 id="regional-title">Data by Region</h2>
+      <p>Peninsula, Silicon Valley, East Bay, and Tri-Valley, tracked separately.</p>
+    </div>
+    <div class="region-dash-grid">
+      {% for region in regions %}
+      <div class="region-dash-card">
+        <strong>{{ region }}</strong>
+        <div class="region-dash-stats">
+          {{ stat_tile('Median Price', none) }}
+          {{ stat_tile('Days on Market', none) }}
+        </div>
+        <a href="/communities#{{ region | lower | replace(' ', '-') }}" class="text-link">Explore {{ region }} <span aria-hidden="true">→</span></a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 6. Madhu's Perspective -->
+<section class="section intel-section intel-section--alt" id="perspective" aria-labelledby="perspective-title">
+  <div class="container intel-perspective-container">
+    <div class="section-heading section-heading--left">
+      <p class="eyebrow">Madhu's Perspective</p>
+      <h2 id="perspective-title">Reading Between the Numbers</h2>
+    </div>
+    <div class="testimonial-card perspective-card">
+      <span class="testimonial-quote" aria-hidden="true">"</span>
+      <p class="testimonial-text">Madhu's commentary on current conditions will appear here. This section only
+      publishes guidance Madhu has personally written and approved — nothing here is generated on her behalf.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Market Archive -->
+<section class="section intel-section" id="archive" aria-labelledby="archive-title">
+  <div class="container">
+    <div class="section-heading section-heading--left">
+      <p class="eyebrow">Market Archive</p>
+      <h2 id="archive-title">Past Reports</h2>
+      <p>Every weekly and monthly report will be archived here for reference.</p>
+    </div>
+    <div class="archive-empty">
+      <p>No reports have been published yet. The archive will populate as weekly and monthly reporting begins.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 & 9. Buyer View / Seller View -->
+<section class="section intel-section intel-section--alt" id="audience-views" aria-labelledby="audience-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Two Ways to Read the Market</p>
+      <h2 id="audience-title">Buyer View and Seller View</h2>
+      <p>The same verified data, interpreted for the decision in front of you.</p>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card" id="buyer-view">
+        <h3>Buyer View</h3>
+        <p>Once connected, this view will reframe the data above around offer strategy, competition, and timing for buyers.</p>
+        <ul>
+          <li>Competitive positioning by region</li>
+          <li>Days-on-market trends that signal negotiation room</li>
+          <li>Guidance on when to move versus wait</li>
+        </ul>
+        <a href="/buy" class="btn btn-outline">Explore Buying</a>
+      </div>
+      <div class="audience-card" id="seller-view">
+        <h3>Seller View</h3>
+        <p>Once connected, this view will reframe the data above around pricing strategy and timing for sellers.</p>
+        <ul>
+          <li>Pricing strategy by region</li>
+          <li>Absorption trends that inform list timing</li>
+          <li>Guidance on positioning for multiple offers</li>
+        </ul>
+        <a href="/sell" class="btn btn-outline">Explore Selling</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intel-cta" aria-labelledby="intel-cta-title">
+  <div class="container intel-cta-inner">
+    <div>
+      <p class="eyebrow">Start the Conversation</p>
+      <h2 id="intel-cta-title">Have a Question About What the Data Means for You?</h2>
+      <p>Madhu can walk through what these numbers mean for your specific timeline and goals.</p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="/contact">Talk to Madhu</a>
+  </div>
+</section>
+{% endblock %}

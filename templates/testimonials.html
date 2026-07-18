@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Client Testimonials | Madhu Sarkar | KW Advisors{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('/static/images/madhu-testimonials-banner.jpeg')"></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Testimonials</span></div>
+    <h1>Client Testimonials</h1>
+    <p>Real stories from Bay Area families who achieved their real estate goals with Madhu.</p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <!-- Stats bar -->
+    <div style="display:flex; gap:40px; justify-content:center; margin-bottom:56px; flex-wrap:wrap; background:var(--white); border-radius:var(--radius-lg); padding:28px; box-shadow:var(--shadow-sm);">
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--gold); font-weight:700;">4.9★</div>
+        <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Average Rating</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--gold); font-weight:700;">500+</div>
+        <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Happy Clients</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--gold); font-weight:700;">98%</div>
+        <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Referral Rate</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:2.4rem; color:var(--gold); font-weight:700;">15+</div>
+        <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Years Serving Bay Area</div>
+      </div>
+    </div>
+
+    <div class="testimonials-page-grid">
+      {% for t in testimonials %}
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">{{ t.text }}</p>
+        <div class="testimonial-author">
+          <img src="{{ t.image }}" alt="{{ t.name }}" class="testimonial-avatar" loading="lazy">
+          <div>
+            <div class="testimonial-name">{{ t.name }}</div>
+            <div class="testimonial-loc">{{ t.location }}</div>
+            <div class="testimonial-loc" style="color:var(--gold); font-weight:500; margin-top:2px;">{{ t.transaction }}</div>
+          </div>
+        </div>
+        <div style="font-size:0.75rem; color:var(--gray); margin-top:14px; border-top:1px solid var(--cream-dark); padding-top:12px;">{{ t.date }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="list-banner">
+  <div class="container">
+    <h2>Ready to Be Our Next Success Story?</h2>
+    <p>Join hundreds of Bay Area families who have trusted Madhu with their most important investment.</p>
+    <a href="/contact" class="btn btn-white btn-lg">Start the Conversation</a>
+  </div>
+</section>
+{% endblock %}

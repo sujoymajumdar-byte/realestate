@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | Homes by Madhu{% endblock %}
+{% block meta_description %}{{ page.description }}{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--foundation">
+  <div class="container page-hero-content">
+    <p class="eyebrow">Homes by Madhu</p>
+    <h1>{{ page.heading }}</h1>
+    <p>{{ page.description }}</p>
+    <p class="development-note">This approved page is being prepared for the next implementation review.</p>
+  </div>
+</section>
+{% endblock %}

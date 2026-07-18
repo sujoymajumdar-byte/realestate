@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title if post else 'Post Not Found' }} | Madhu Sarkar{% endblock %}
+
+{% block content %}
+{% if post %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog">Blog</a> <span>/</span> <span>{{ post.category }}</span></div>
+    <h1 style="max-width:720px;">{{ post.title }}</h1>
+    <p style="margin-top:12px; font-size:0.85rem; opacity:0.65;">{{ post.date }} · {{ post.read_time }}</p>
+  </div>
+</section>
+
+<section style="padding:64px 0; background:var(--cream);">
+  <div class="container" style="display:grid; grid-template-columns:1fr 320px; gap:48px; align-items:start;">
+    <article>
+      <img src="{{ post.image }}" alt="{{ post.title }}" style="width:100%; border-radius:var(--radius-lg); margin-bottom:36px; max-height:420px; object-fit:cover;">
+      <div style="font-size:0.95rem; color:var(--text-muted); line-height:1.9;">
+        <p style="margin-bottom:20px;">{{ post.excerpt }}</p>
+        <p style="margin-bottom:20px;">The Bay Area real estate market continues to demonstrate remarkable resilience, driven by persistent demand from technology sector employment, limited housing supply, and the region's enduring appeal as a global hub for innovation. Understanding these dynamics is crucial whether you're buying your first home or managing an investment portfolio.</p>
+        <h3 style="color:var(--brown); margin:32px 0 12px;">What This Means For You</h3>
+        <p style="margin-bottom:20px;">As a buyer or seller, staying informed about market conditions puts you in a stronger negotiating position. Madhu's clients consistently benefit from her ability to interpret market signals and translate them into actionable strategy — whether that means moving quickly on a competitive offer or timing a sale for maximum return.</p>
+        <h3 style="color:var(--brown); margin:32px 0 12px;">Working With an Expert</h3>
+        <p style="margin-bottom:20px;">Navigating the Bay Area market alone can be overwhelming. With the right guidance, every transaction — whether buying or selling — can be approached with confidence and clarity. Madhu's 15+ years of local expertise means you always have an informed advocate in your corner.</p>
+        <div style="background:var(--cream-dark); border-left:4px solid var(--gold); padding:20px 24px; border-radius:var(--radius); margin:32px 0;">
+          <p style="font-style:italic; margin:0; font-size:0.92rem;">"The Bay Area market rewards those who are prepared. My job is to make sure my clients are always the most prepared people in the room." — Madhu Sarkar</p>
+        </div>
+      </div>
+    </article>
+
+    <aside>
+      <div style="background:var(--white); border-radius:var(--radius-lg); padding:28px; box-shadow:var(--shadow-sm); position:sticky; top:90px;">
+        <img src="/static/images/madhu-about.jpeg" alt="Madhu Sarkar" style="width:72px; height:72px; border-radius:50%; object-fit:cover; border:3px solid var(--gold); margin-bottom:12px;">
+        <h4 style="margin-bottom:4px;">Madhu Sarkar</h4>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:16px;">KW Advisors · Keller Williams Realty</p>
+        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.7; margin-bottom:20px;">15+ years serving Bay Area families with integrity, market expertise, and a genuine passion for helping people find their perfect home.</p>
+        <a href="/contact" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:8px;">Schedule a Call</a>
+        <a href="tel:6505047768" style="display:block; text-align:center; font-size:0.85rem; color:var(--gold); font-weight:600;">(650) 504-7768</a>
+      </div>
+
+      {% if related %}
+      <div style="margin-top:28px;">
+        <h4 style="margin-bottom:16px; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">Related Articles</h4>
+        {% for r in related %}
+        <a href="/blog/{{ r.slug }}" style="display:flex; gap:12px; margin-bottom:16px; background:var(--white); border-radius:var(--radius); padding:12px; box-shadow:var(--shadow-sm);">
+          <img src="{{ r.image }}" alt="{{ r.title }}" style="width:60px; height:60px; object-fit:cover; border-radius:6px; flex-shrink:0;">
+          <div>
+            <div style="font-size:0.7rem; color:var(--gold); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">{{ r.category }}</div>
+            <div style="font-size:0.82rem; font-weight:600; color:var(--brown); line-height:1.4;">{{ r.title }}</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% else %}
+<section class="section">
+  <div class="container" style="text-align:center; padding:100px 0;">
+    <h2>Post Not Found</h2>
+    <a href="/blog" class="btn btn-primary" style="margin-top:20px;">Back to Blog</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

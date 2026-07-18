@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}{{ property.address if property else 'Property Not Found' }} | Madhu Sarkar{% endblock %}
+
+{% block content %}
+{% if property %}
+<section class="property-detail">
+  <div class="container">
+    <div class="breadcrumb" style="padding:20px 0 12px; color:var(--text-muted); font-size:0.82rem;">
+      <a href="/">Home</a> <span>/</span>
+      <a href="/listings">Listings</a> <span>/</span>
+      <span>{{ property.area }}</span>
+    </div>
+
+    <!-- Gallery -->
+    <div class="detail-gallery">
+      <div class="detail-gallery-main">
+        <img src="{{ property.image }}" alt="{{ property.address }}">
+      </div>
+      <div class="detail-gallery-side">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" alt="Kitchen">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80" alt="Living Room">
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <span class="property-badge" style="position:static; display:inline-block; margin-bottom:12px;">{{ property.status }}</span>
+        <h1>{{ property.address }}</h1>
+        <div class="detail-price">${{ "{:,.0f}".format(property.price) }}</div>
+        <div class="detail-meta-row">
+          <div class="detail-meta-item">
+            <strong>{{ property.beds }}</strong>
+            <span>Bedrooms</span>
+          </div>
+          <div class="detail-meta-item">
+            <strong>{{ property.baths }}</strong>
+            <span>Bathrooms</span>
+          </div>
+          <div class="detail-meta-item">
+            <strong>{{ "{:,.0f}".format(property.sqft) }}</strong>
+            <span>Sq Ft</span>
+          </div>
+          <div class="detail-meta-item">
+            <strong>{{ property.garage }}</strong>
+            <span>Garage</span>
+          </div>
+          <div class="detail-meta-item">
+            <strong>{{ property.year_built }}</strong>
+            <span>Year Built</span>
+          </div>
+        </div>
+        <p class="detail-description">{{ property.description }}</p>
+
+        <div class="detail-facts">
+          <h3>Property Details</h3>
+          <div class="facts-grid">
+            <div>
+              <div class="fact-row"><span class="fact-label">Property Type</span><span class="fact-value">{{ property.type }}</span></div>
+              <div class="fact-row"><span class="fact-label">Lot Size</span><span class="fact-value">{{ property.lot_size }}</span></div>
+              <div class="fact-row"><span class="fact-label">Garage</span><span class="fact-value">{{ property.garage }}-Car</span></div>
+            </div>
+            <div>
+              <div class="fact-row"><span class="fact-label">Area</span><span class="fact-value">{{ property.area }}</span></div>
+              <div class="fact-row"><span class="fact-label">Year Built</span><span class="fact-value">{{ property.year_built }}</span></div>
+              <div class="fact-row"><span class="fact-label">Status</span><span class="fact-value">{{ property.status }}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Sidebar -->
+      <div>
+        <div class="contact-card">
+          <img src="/static/images/madhu-about.jpeg" alt="Madhu Sarkar" class="agent-photo">
+          <h3>Madhu Sarkar</h3>
+          <p class="agent-title">KW Advisors · CA DRE # 01702931</p>
+          <form class="contact-form" action="/contact" method="post" novalidate>
+            <input type="hidden" name="interest" value="property-{{ property.id }}">
+            <label for="detail-name" class="visually-hidden">Your Name</label>
+            <input type="text" id="detail-name" name="name" placeholder="Your Name" required>
+            <label for="detail-email" class="visually-hidden">Email Address</label>
+            <input type="email" id="detail-email" name="email" placeholder="Email Address" required>
+            <label for="detail-phone" class="visually-hidden">Phone Number</label>
+            <input type="tel" id="detail-phone" name="phone" placeholder="Phone Number">
+            <label for="detail-message" class="visually-hidden">Message</label>
+            <textarea id="detail-message" name="message" placeholder="Tell Madhu about your interest in {{ property.address }}…">I am interested in {{ property.address }} listed at ${{ "{:,.0f}".format(property.price) }}. Please contact me.</textarea>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="detail-hp-website">Leave this field empty</label>
+              <input type="text" id="detail-hp-website" name="hp_website" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="form_ts" value="{{ form_ts }}">
+
+            <p class="form-privacy-note">By submitting, you agree to be contacted by Madhu Sarkar and to the <a href="/privacy-policy">Privacy Policy</a>.</p>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Schedule a Showing</button>
+          </form>
+          <div style="text-align:center; margin-top:12px; font-size:0.82rem; color:var(--text-muted);">
+            Or call: <a href="tel:6505047768" style="color:var(--gold); font-weight:600;">(650) 504-7768</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Properties -->
+    {% if related %}
+    <div style="margin-top: 64px;">
+      <h2 style="margin-bottom:28px;">More in {{ property.area }}</h2>
+      <div class="properties-grid">
+        {% for p in related %}
+        <a href="/listings/{{ p.id }}" class="property-card">
+          <div class="property-card-img">
+            <img src="{{ p.image }}" alt="{{ p.address }}" loading="lazy">
+            <span class="property-badge">{{ p.status }}</span>
+          </div>
+          <div class="property-card-body">
+            <div class="property-price">${{ "{:,.0f}".format(p.price) }}</div>
+            <div class="property-address">{{ p.address }}</div>
+            <div class="property-meta">
+              <div class="property-meta-item">{{ p.beds }} Beds</div>
+              <div class="property-meta-item">{{ p.baths }} Baths</div>
+              <div class="property-meta-item">{{ "{:,.0f}".format(p.sqft) }} sqft</div>
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% else %}
+<section class="section">
+  <div class="container" style="text-align:center; padding: 100px 0;">
+    <h2>Property Not Found</h2>
+    <p style="margin:16px 0 28px; color:var(--text-muted);">This listing may have been removed or the URL is incorrect.</p>
+    <a href="/listings" class="btn btn-primary">View All Listings</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

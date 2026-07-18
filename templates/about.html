@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}About Madhu Sarkar | KW Advisors | Bay Area Realtor{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <div class="container">
+    <div class="about-hero-grid">
+      <div class="about-photo">
+        <img src="/static/images/madhu-about.jpeg" alt="Madhu Sarkar, Real Estate Agent">
+      </div>
+      <div class="about-content">
+        <div class="eyebrow">KW Advisors · Keller Williams Realty</div>
+        <h1>About Madhu Sarkar</h1>
+        <p>For over 15 years, Madhu Sarkar has been the trusted real estate advisor for hundreds of families across the Bay Area. With deep roots in the Peninsula community and an encyclopedic knowledge of the local market, Madhu combines analytical rigor with genuine personal care to deliver results that consistently exceed expectations.</p>
+        <p>Born and raised in the Bay Area, Madhu understands what makes each neighborhood unique — from the tree-lined streets of Burlingame to the tech corridors of Silicon Valley. Her multicultural background and bilingual fluency make her especially effective serving the diverse communities that make the Bay Area extraordinary.</p>
+        <div class="about-creds">
+          <div class="cred"><strong>15+</strong><span>Years Experience</span></div>
+          <div class="cred"><strong>500+</strong><span>Homes Sold</span></div>
+          <div class="cred"><strong>$1B+</strong><span>In Transactions</span></div>
+          <div class="cred"><strong>4.9★</strong><span>Client Rating</span></div>
+        </div>
+        <a href="/contact" class="btn btn-primary">Schedule a Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Expertise -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header">
+      <h2>Areas of Expertise</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="transparency-grid">
+      <div class="transparency-item">
+        <div class="transparency-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <h4>Luxury Residential</h4>
+        <p>Specialist in Peninsula luxury homes from $2M to $10M+, with an extensive network of qualified buyers and sellers.</p>
+      </div>
+      <div class="transparency-item">
+        <div class="transparency-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h4>Relocation Services</h4>
+        <p>Expert guidance for professionals relocating to the Bay Area from across the country and internationally.</p>
+      </div>
+      <div class="transparency-item">
+        <div class="transparency-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h4>Investment Properties</h4>
+        <p>Strategic investment analysis and property acquisition support for first-time investors and seasoned portfolios alike.</p>
+      </div>
+      <div class="transparency-item">
+        <div class="transparency-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <h4>First-Time Buyers</h4>
+        <p>Patient, thorough guidance for first-time buyers navigating one of the most competitive real estate markets in the world.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- My Story -->
+<section class="section" style="background:var(--cream);">
+  <div class="container" style="max-width:800px;">
+    <div class="section-header">
+      <h2>My Story</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div style="font-size:0.95rem; color:var(--text-muted); line-height:1.9;">
+      <p style="margin-bottom:20px;">I began my career in real estate in 2008 — right in the midst of a major market downturn. That experience gave me something invaluable: the ability to navigate uncertainty, protect my clients from risk, and find opportunity where others see only challenge. I've now guided clients through two recessions, three boom markets, a global pandemic, and some of the most dramatic interest rate shifts in history.</p>
+      <p style="margin-bottom:20px;">My office is based in Burlingame, where I've lived and raised my family for over a decade. I know these streets personally — which neighborhoods are up-and-coming, where the best schools are, which blocks flood in heavy rain, which restaurants have been there forever. That local knowledge is something you simply can't get from a Zillow search.</p>
+      <p>When I'm not working with clients, you'll find me volunteering with local school programs, exploring the farmer's markets of the Peninsula, or cooking for my family. Real estate, to me, is ultimately about people and community — and that's exactly what keeps me passionate about this work every single day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Designations -->
+<section class="section" style="background:var(--white);">
+  <div class="container" style="max-width:800px; text-align:center;">
+    <h2 style="margin-bottom:32px;">Professional Designations &amp; Affiliations</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:16px; justify-content:center;">
+      {% for badge in ['CA DRE # 01702931', 'Keller Williams Realty', 'KW Advisors', 'NAR Member', 'CAR Member', 'SAMCAR Member', 'Luxury Homes Specialist', 'Relocation Specialist'] %}
+      <span style="background:var(--cream); border:1.5px solid var(--gold); color:var(--brown); padding:8px 20px; border-radius:20px; font-size:0.85rem; font-weight:600;">{{ badge }}</span>
+      {% endfor %}
+    </div>
+    <div style="margin-top:48px;">
+      <p style="color:var(--text-muted); margin-bottom:24px;">Ready to work with a proven expert?</p>
+      <a href="/contact" class="btn btn-primary btn-lg">Get in Touch</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

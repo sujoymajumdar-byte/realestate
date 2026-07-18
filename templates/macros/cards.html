@@ -1,0 +1,43 @@
+{% macro feature_card(title, text, number='') -%}
+<article class="editorial-card">
+  {% if number %}<span class="editorial-card-number" aria-hidden="true">{{ number }}</span>{% endif %}
+  <h3>{{ title }}</h3>
+  <p>{{ text }}</p>
+</article>
+{%- endmacro %}
+
+{% macro link_card(title, text, href, label='Learn more') -%}
+<a class="link-card" href="{{ href }}">
+  <span>
+    <strong>{{ title }}</strong>
+    <span>{{ text }}</span>
+  </span>
+  <span class="link-card-action">{{ label }} <span aria-hidden="true">→</span></span>
+</a>
+{%- endmacro %}
+
+{% macro stat_tile(label, value) -%}
+<div class="stat-tile">
+  <span class="stat-tile-label">{{ label }}</span>
+  {% if value %}
+  <span class="stat-tile-value">{{ value }}</span>
+  {% else %}
+  <span class="stat-tile-value stat-tile-value--pending" aria-hidden="true">—</span>
+  <span class="stat-tile-pending">Pending verified data</span>
+  {% endif %}
+</div>
+{%- endmacro %}
+
+{% macro pending_chart(title) -%}
+<figure class="pending-chart" role="img" aria-label="{{ title }}: chart will render once verified data is connected">
+  <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="40" y1="20" x2="40" y2="180" class="pending-chart-axis" />
+    <line x1="40" y1="180" x2="580" y2="180" class="pending-chart-axis" />
+    <line x1="40" y1="60" x2="580" y2="60" class="pending-chart-grid" />
+    <line x1="40" y1="100" x2="580" y2="100" class="pending-chart-grid" />
+    <line x1="40" y1="140" x2="580" y2="140" class="pending-chart-grid" />
+    <path d="M40,180 L580,180" class="pending-chart-line" />
+  </svg>
+  <figcaption>Verified data pending — chart will populate once a sourced market feed is connected.</figcaption>
+</figure>
+{%- endmacro %}

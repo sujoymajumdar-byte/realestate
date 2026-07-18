@@ -1,0 +1,16 @@
+.env
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+.pytest_cache
+blueprint
+discussion-context
+.agents
+.claude
+.codex
+Agents.md
+README.md

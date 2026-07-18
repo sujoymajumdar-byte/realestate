@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% from "macros/cards.html" import stat_tile %}
+
+{% block title %}Bay Area Communities | Peninsula, Silicon Valley, East Bay & Tri-Valley | Homes by Madhu{% endblock %}
+{% block meta_description %}Explore the Peninsula, Silicon Valley, East Bay, and Tri-Valley with Homes by Madhu — lifestyle, commute, housing, and market context for each Bay Area region.{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Bay Area Communities Served by Homes by Madhu",
+  "itemListElement": [
+    {% for region in regions %}
+    {
+      "@type": "ListItem",
+      "position": {{ loop.index }},
+      "item": {
+        "@type": "Place",
+        "name": "{{ region.name }}",
+        "url": "https://homesbymadhu.com/communities#{{ region.slug }}"
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Communities</span></div>
+    <h1>Explore Bay Area Communities</h1>
+    <p>Discover the Peninsula, Silicon Valley, East Bay, and Tri-Valley.</p>
+  </div>
+</section>
+
+<nav class="section-subnav" aria-label="Bay Area regions">
+  <div class="container section-subnav-inner">
+    {% for region in regions %}
+    <a href="#{{ region.slug }}">{{ region.name }}</a>
+    {% endfor %}
+  </div>
+</nav>
+
+{% for region in regions %}
+<section class="section region-detail{% if loop.index is even %} region-detail--alt{% endif %}" id="{{ region.slug }}" aria-labelledby="{{ region.slug }}-title">
+  <div class="container">
+    <div class="region-detail-header">
+      <p class="eyebrow">{{ "0%d" | format(loop.index) }} · Bay Area Region</p>
+      <h2 id="{{ region.slug }}-title">{{ region.name }}</h2>
+      <p class="region-detail-overview">{{ region.overview }}</p>
+    </div>
+
+    <div class="region-detail-grid">
+      <div class="region-detail-col">
+        <h3>Featured Cities</h3>
+        <ul class="city-chip-list">
+          {% for city in region.cities %}
+          <li class="city-chip">{{ city }}</li>
+          {% endfor %}
+        </ul>
+
+        <h3>Lifestyle</h3>
+        <p>{{ region.lifestyle }}</p>
+
+        <h3>Schools</h3>
+        <p>{{ region.schools }}</p>
+      </div>
+
+      <div class="region-detail-col">
+        <h3>Commute</h3>
+        <p>{{ region.commute }}</p>
+
+        <h3>Housing</h3>
+        <p>{{ region.housing }}</p>
+      </div>
+    </div>
+
+    <div class="region-detail-market">
+      <h3>Market</h3>
+      <div class="stat-tile-grid">
+        {% for stat in region.market_stats %}
+          {{ stat_tile(stat.label, stat.value) }}
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="region-detail-cta">
+      <p>Considering a move to the {{ region.name }}? Explore available homes or start a conversation with Madhu.</p>
+      <div class="region-detail-cta-actions">
+        <a href="/listings?area={{ region.name | urlencode }}" class="btn btn-outline">Explore {{ region.name }} Listings</a>
+        <a href="/contact" class="btn btn-primary">Talk to Madhu</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="intel-cta" aria-labelledby="communities-cta-title">
+  <div class="container intel-cta-inner">
+    <div>
+      <p class="eyebrow">Not Sure Which Region Fits?</p>
+      <h2 id="communities-cta-title">Find the Right Fit, Together</h2>
+      <p>Share your priorities and Madhu will help narrow down the community that fits your next move.</p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="/contact">Start the Conversation</a>
+  </div>
+</section>
+{% endblock %}

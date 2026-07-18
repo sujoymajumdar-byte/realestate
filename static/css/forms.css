@@ -1,0 +1,114 @@
+/* =========================================================
+   HOMES BY MADHU — Forms
+   Shared form-field styling, the listings filter bar, the
+   contact/valuation forms, and the mortgage calculator widget.
+   ========================================================= */
+
+/* ── Shared Form Fields ── */
+.form-group { margin-bottom: 16px; }
+.form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 6px; display: block; }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%; padding: 12px 16px;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius); font-size: 0.9rem;
+  background: var(--cream); color: var(--text); outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus { border-color: var(--gold); background: var(--white); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.success-msg {
+  background: var(--success-bg); border-left: 4px solid var(--success-border);
+  padding: 16px 20px; border-radius: var(--radius);
+  color: var(--success-text); margin-bottom: 20px; font-size: 0.92rem;
+}
+.field-error { display: block; margin-top: 6px; color: var(--red-dark); font-size: 0.78rem; }
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"],
+.form-group select[aria-invalid="true"] { border-color: var(--red); }
+.form-privacy-note { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 18px; }
+.form-privacy-note a { color: var(--gold); }
+
+/* ── Newsletter Signup (Blog) ── */
+.newsletter-container { max-width: 600px; text-align: center; }
+.newsletter-container p { color: var(--text-muted); margin: 12px 0 28px; }
+.newsletter-form { display: flex; gap: 10px; max-width: 440px; margin: 0 auto; }
+.newsletter-form input[type="email"] {
+  flex: 1; padding: 12px 16px; border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius); font-size: 0.9rem; background: var(--cream); outline: none;
+}
+.newsletter-form input[type="email"]:focus { border-color: var(--gold); }
+.newsletter-container .form-privacy-note { max-width: 440px; margin: 12px auto 0; }
+.newsletter-container .form-error { max-width: 440px; margin: 0 auto 18px; text-align: left; }
+
+/* ── Contact / Valuation Forms ── */
+.big-contact-form { background: var(--white); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-md); }
+.big-contact-form h3 { margin-bottom: 24px; font-size: 1.3rem; }
+
+/* ── Sidebar Contact Form (listing detail) ── */
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%; padding: 10px 14px;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius); margin-bottom: 10px;
+  font-size: 0.88rem; background: var(--cream);
+  outline: none; color: var(--text);
+}
+.contact-form input:focus,
+.contact-form textarea:focus { border-color: var(--gold); }
+.contact-form textarea { resize: vertical; min-height: 90px; }
+.contact-form .btn { width: 100%; justify-content: center; }
+
+/* ── Listings Filter Bar ── */
+.search-filter-bar {
+  background: var(--white); border-bottom: 1px solid var(--cream-dark);
+  padding: 20px 0; position: sticky; top: 70px; z-index: 80;
+}
+.filter-row {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.filter-select {
+  padding: 10px 16px; border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius); color: var(--text); background: var(--cream);
+  font-size: 0.88rem; outline: none; min-width: 140px;
+}
+.filter-select:focus { border-color: var(--gold); }
+.listings-result-count {
+  font-size: 0.85rem; color: var(--text-muted); margin-left: auto;
+}
+
+/* ── Mortgage Calculator ── */
+.calculator-section { background: var(--ivory); }
+.calculator-layout { display: grid; grid-template-columns: minmax(260px, 0.55fr) minmax(0, 1.45fr); gap: 56px; align-items: start; }
+.calculator-intro { position: sticky; top: 116px; }
+.calculator-intro h2 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500; margin-bottom: 18px; }
+.calculator-intro > p { color: var(--text-muted); line-height: 1.8; }
+.calculator-disclosure { margin-top: 24px; padding: 18px; background: var(--white); border-left: 3px solid var(--gold); font-size: 0.8rem; }
+.mortgage-calculator { display: grid; grid-template-columns: 1fr 0.85fr; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-md); overflow: hidden; }
+.mortgage-form { padding: 34px; }
+.calculator-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 26px; }
+.mortgage-form .form-group { margin: 0; }
+.mortgage-form label { display: block; margin-bottom: 7px; color: var(--charcoal); font-size: 0.78rem; font-weight: 700; }
+.mortgage-form small { display: block; margin-top: 5px; color: var(--text-muted); font-size: 0.72rem; }
+.mortgage-form select { width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line); background: var(--white); color: var(--text); }
+.input-affix { display: flex; align-items: center; min-height: 48px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); overflow: hidden; }
+.input-affix:focus-within, .mortgage-form select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,162,74,0.18); }
+.input-affix span { padding-left: 13px; color: var(--text-muted); }
+.input-affix input { width: 100%; min-width: 0; height: 46px; padding: 0 12px 0 7px; border: 0; outline: 0; background: transparent; color: var(--text); }
+.input-affix--suffix input { padding-left: 12px; }
+.input-affix--suffix span { padding: 0 13px 0 0; }
+.form-error { margin-bottom: 18px; padding: 12px; border-left: 3px solid var(--red); background: var(--error-bg); color: var(--red-dark); font-size: 0.82rem; }
+.mortgage-results { padding: 36px 32px; background: var(--black); color: var(--white); }
+.mortgage-results h3 { color: var(--white); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 500; margin-bottom: 28px; }
+.mortgage-results h3 small { display: block; margin-top: 4px; color: rgba(255,255,255,0.55); font-family: var(--font-sans); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+.payment-breakdown { border-top: 1px solid rgba(255,255,255,0.15); }
+.payment-breakdown div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.payment-breakdown dt { color: rgba(255,255,255,0.68); font-size: 0.8rem; }
+.payment-breakdown dd { color: var(--white); font-weight: 600; }
+.loan-summary { margin-top: 24px; padding: 18px; background: rgba(255,255,255,0.08); }
+.loan-summary span { display: block; color: var(--gold-light); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.loan-summary strong { display: block; margin-top: 5px; font-family: var(--font-serif); font-size: 1.45rem; }

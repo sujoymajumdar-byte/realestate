@@ -1,0 +1,22 @@
+/* =========================================================
+   HOMES BY MADHU — Layout
+   Page-agnostic structural primitives: container, vertical
+   section rhythm, and shared multi-column grid systems.
+   Component appearance (cards, etc.) lives in components.css.
+   ========================================================= */
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 80px 0; }
+
+/* ── Editorial / Link Card Grids (shared layout primitives) ── */
+.editorial-grid { display: grid; gap: 22px; }
+.editorial-grid--three { grid-template-columns: repeat(3, 1fr); }
+.link-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.link-card-grid--three { grid-template-columns: repeat(3, 1fr); }
+
+/* ── Property Grid (shared by /listings and listing detail "related") ── */
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 28px;
+}

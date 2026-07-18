@@ -1,0 +1,38 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <a href="tel:6505047768">(650) 504-7768</a>
+    <span class="divider" aria-hidden="true">|</span>
+    <a href="mailto:madhu@homesbymadhu.com">madhu@homesbymadhu.com</a>
+    <span class="top-bar-license">California DRE Number 01702931</span>
+  </div>
+</div>
+
+<header class="site-header" id="navbar">
+  <nav class="container navbar-inner" aria-label="Primary navigation">
+    <a href="/" class="brand" aria-label="Homes by Madhu home">
+      <span class="brand-kicker">Homes by</span>
+      <span class="brand-name">Madhu</span>
+      <span class="brand-sub">Real Estate</span>
+    </a>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" type="button"
+            aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    {% set path = request.url.path %}
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" {% if path == '/' %}class="active" aria-current="page"{% endif %}>Home</a></li>
+      <li><a href="/buy" {% if path.startswith('/buy') %}class="active" aria-current="page"{% endif %}>Buy</a></li>
+      <li><a href="/sell" {% if path.startswith('/sell') %}class="active" aria-current="page"{% endif %}>Sell</a></li>
+      <li><a href="/communities" {% if path.startswith('/communities') %}class="active" aria-current="page"{% endif %}>Communities</a></li>
+      <li><a href="/intelligence-center" {% if path.startswith('/intelligence-center') %}class="active" aria-current="page"{% endif %}>Intelligence Center</a></li>
+      <li><a href="/financing" {% if path.startswith('/financing') %}class="active" aria-current="page"{% endif %}>Financing</a></li>
+      <li><a href="/tools-resources" {% if path.startswith('/tools-resources') %}class="active" aria-current="page"{% endif %}>Tools and Resources</a></li>
+      <li><a href="/about" {% if path.startswith('/about') %}class="active" aria-current="page"{% endif %}>About</a></li>
+      <li><a href="/contact" class="nav-cta{% if path.startswith('/contact') %} active{% endif %}" {% if path.startswith('/contact') %}aria-current="page"{% endif %}>Contact</a></li>
+    </ul>
+  </nav>
+</header>

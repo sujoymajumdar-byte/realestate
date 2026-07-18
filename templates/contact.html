@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Contact Madhu Sarkar | KW Advisors{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Contact</span></div>
+    <h1>Get In Touch</h1>
+    <p>Talk with Madhu about your real estate goals. Madhu responds within the hour.</p>
+  </div>
+</section>
+
+<section class="contact-page">
+  <div class="container">
+    <div class="contact-page-grid">
+      <div class="contact-info">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:28px;">
+          <img src="/static/images/madhu-contact.jpeg" alt="Madhu Sarkar" style="width:72px; height:72px; border-radius:50%; object-fit:cover; box-shadow:var(--shadow-sm);">
+          <div>
+            <strong style="font-size:1rem;">Madhu Sarkar</strong>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">KW Advisors · <a href="/about" style="color:var(--gold);">More about Madhu →</a></p>
+          </div>
+        </div>
+        <h2>How Can Madhu Help You?</h2>
+        <p>Whether you are buying, selling, or exploring your options, Madhu provides honest, expert guidance — no pressure, no gimmicks. Straightforward advice from someone who knows the Bay Area market inside and out.</p>
+
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.57 3.37 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8a16 16 0 0 0 6 6l.92-.82a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 15z"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <div class="label">Phone</div>
+            <strong><a href="tel:6505047768">(650) 504-7768</a></strong>
+          </div>
+        </div>
+
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <div class="label">Email</div>
+            <strong><a href="mailto:madhu@homesbymadhu.com">madhu@homesbymadhu.com</a></strong>
+          </div>
+        </div>
+
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <div class="label">Office</div>
+            <strong>1430 Howard Ave, Burlingame, CA 94010</strong>
+          </div>
+        </div>
+
+        <div class="contact-detail-item">
+          <div class="contact-detail-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="contact-detail-text">
+            <div class="label">Office Hours</div>
+            <strong>Mon–Sat: 9 AM – 7 PM<br>Sunday: By Appointment</strong>
+          </div>
+        </div>
+
+        <div style="margin-top:32px; padding:24px; background:var(--cream); border-radius:var(--radius); border-left:4px solid var(--gold);">
+          <strong style="font-size:0.95rem;">CA DRE # 01702931</strong>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:6px; line-height:1.6;">Madhu Sarkar is a licensed California real estate professional affiliated with KW Advisors / Keller Williams Realty, serving the San Francisco Bay Area.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="big-contact-form">
+          <h3>Send a Message</h3>
+
+          {% if success %}
+          <div class="success-msg" role="status" tabindex="-1" autofocus>
+            Thank you, {{ submitted_name }}! Your message has been received. Madhu will be in touch within the hour.
+          </div>
+          {% else %}
+
+          {% if rate_limited %}
+          <p class="form-error" role="alert">
+            Too many submissions in a short time. Please wait a few minutes and try again, or call
+            <a href="tel:6505047768">(650) 504-7768</a> directly.
+          </p>
+          {% elif errors %}
+          <p class="form-error" role="alert">Please correct the highlighted field{{ 's' if errors|length > 1 else '' }} below.</p>
+          {% endif %}
+
+          <form method="post" action="/contact" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="Jane Smith" value="{{ form_data.name if form_data else '' }}"
+                  required aria-describedby="{{ 'name-error' if errors and errors.name }}" aria-invalid="{{ 'true' if errors and errors.name else 'false' }}">
+                {% if errors and errors.name %}<small id="name-error" class="field-error" role="alert">{{ errors.name }}</small>{% endif %}
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="jane@example.com" value="{{ form_data.email if form_data else '' }}"
+                  required aria-describedby="{{ 'email-error' if errors and errors.email }}" aria-invalid="{{ 'true' if errors and errors.email else 'false' }}">
+                {% if errors and errors.email %}<small id="email-error" class="field-error" role="alert">{{ errors.email }}</small>{% endif %}
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="(650) 555-0100" value="{{ form_data.phone if form_data else '' }}"
+                  aria-describedby="{{ 'phone-error' if errors and errors.phone }}" aria-invalid="{{ 'true' if errors and errors.phone else 'false' }}">
+                {% if errors and errors.phone %}<small id="phone-error" class="field-error" role="alert">{{ errors.phone }}</small>{% endif %}
+              </div>
+              <div class="form-group">
+                <label for="interest">Interested In</label>
+                <select id="interest" name="interest">
+                  <option value="buying" {% if form_data and form_data.interest=='buying' %}selected{% endif %}>Buying a Home</option>
+                  <option value="selling" {% if form_data and form_data.interest=='selling' %}selected{% endif %}>Selling My Home</option>
+                  <option value="valuation" {% if form_data and form_data.interest=='valuation' %}selected{% endif %}>Home Valuation</option>
+                  <option value="investment" {% if form_data and form_data.interest=='investment' %}selected{% endif %}>Investment Property</option>
+                  <option value="general" {% if not form_data or form_data.interest=='general' %}selected{% endif %}>General Inquiry</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" placeholder="Tell Madhu about your real estate goals…" required
+                aria-describedby="{{ 'message-error' if errors and errors.message }}" aria-invalid="{{ 'true' if errors and errors.message else 'false' }}">{{ form_data.message if form_data else '' }}</textarea>
+              {% if errors and errors.message %}<small id="message-error" class="field-error" role="alert">{{ errors.message }}</small>{% endif %}
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="hp_website">Leave this field empty</label>
+              <input type="text" id="hp_website" name="hp_website" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="form_ts" value="{{ form_ts }}">
+
+            <p class="form-privacy-note">
+              By submitting this form, you agree to be contacted by Madhu Sarkar about your real estate inquiry
+              by phone, text, or email, and you agree to the
+              <a href="/privacy-policy">Privacy Policy</a>. Message and data rates may apply.
+            </p>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%; justify-content:center;">Send Message</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

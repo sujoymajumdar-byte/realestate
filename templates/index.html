@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% from "macros/cards.html" import feature_card, link_card %}
+
+{% block title %}Homes by Madhu | Bay Area Real Estate Advisory{% endblock %}
+{% block meta_description %}Strategic, personal Bay Area real estate guidance for buyers, sellers, relocating families, and investors.{% endblock %}
+
+{% block content %}
+<!-- 1. Hero -->
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="container home-hero-grid">
+    <div class="home-hero-copy">
+      <p class="eyebrow">Bay Area Real Estate Advisory</p>
+      <h1 id="home-hero-title">Helping You Make One of Life's Biggest Decisions with Confidence</h1>
+      <p class="home-hero-intro">Every home represents a new chapter. Whether you are buying, selling, relocating, or investing, every decision deserves thoughtful guidance. My role is to simplify the process, provide honest advice, and help you move forward with clarity and confidence throughout your real estate journey.</p>
+      <div class="home-actions">
+        <a class="btn btn-primary btn-lg" href="/contact">Schedule a Consultation</a>
+        <a class="btn btn-outline btn-lg" href="/communities">Explore Bay Area Communities</a>
+      </div>
+    </div>
+    <figure class="home-hero-figure">
+      <img src="/static/images/madhu-hero-red-dress.jpeg" alt="Madhu Sarkar wearing a red dress" width="1536" height="1536" fetchpriority="high" decoding="async">
+      <figcaption>Madhu Sarkar · Bay Area Real Estate Advisor</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Why Homes by Madhu -->
+<section class="section home-why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="home-why-intro">
+      <div class="section-heading section-heading--left">
+        <p class="eyebrow">Why Homes by Madhu</p>
+        <h2 id="why-title">Guidance Designed Around the Decision</h2>
+        <p>Homes by Madhu combines local knowledge, market clarity, and a highly personalized experience for clients making important real estate decisions across the Bay Area.</p>
+      </div>
+      <figure class="home-why-photo">
+        <img src="/static/images/madhu-why-red-dress-desk.jpeg" alt="Madhu Sarkar working at her desk" width="1214" height="1296" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="editorial-grid editorial-grid--three">
+      {{ feature_card('Strategic Guidance', 'Guidance through decisions, not only transactions.', '01') }}
+      {{ feature_card('Local Expertise', 'Exceptional knowledge across Bay Area communities.', '02') }}
+      {{ feature_card('Personalized Experience', 'Service that feels tailored, thoughtful, and clear at every step.', '03') }}
+    </div>
+  </div>
+</section>
+
+<!-- 3. Explore the Bay Area -->
+<section class="section region-section" aria-labelledby="regions-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Explore the Bay Area</p>
+      <h2 id="regions-title">Four Regions. Distinct Communities.</h2>
+      <p>Begin with the region that fits your priorities, then explore the communities within it.</p>
+    </div>
+    <div class="region-grid">
+      {% for region in regions %}
+      <a href="/communities#{{ region.slug }}" class="region-tile">
+        <span class="region-index">0{{ loop.index }}</span>
+        <strong>{{ region.name }}</strong>
+        <span>Explore communities <span aria-hidden="true">→</span></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Your Journey Starts Here -->
+<section class="section journey-section" aria-labelledby="journey-title">
+  <div class="container">
+    <div class="section-heading section-heading--left">
+      <p class="eyebrow">Your Journey Starts Here</p>
+      <h2 id="journey-title">A Clear Path for Every Move</h2>
+    </div>
+    <div class="link-card-grid">
+      {% for journey in journeys %}
+        {{ link_card(journey.title, journey.description, journey.href, 'Explore') }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. Intelligence Center -->
+<section class="section intelligence-preview" aria-labelledby="intelligence-title">
+  <div class="container intelligence-grid">
+    <div>
+      <p class="eyebrow">Bay Area Intelligence Center</p>
+      <h2 id="intelligence-title">Verified Data. Practical Interpretation.</h2>
+      <p>Market reporting is most useful when it supports a real decision. Explore verified monthly reporting, regional context, and Madhu's perspective on what the numbers mean for buyers and sellers.</p>
+      <a class="btn btn-white" href="/intelligence-center">Visit the Intelligence Center</a>
+    </div>
+    <div class="intelligence-topics" aria-label="Intelligence Center resources">
+      <span>Weekly Market Snapshot</span>
+      <span>Monthly Market Intelligence</span>
+      <span>Regional Data</span>
+      <span>Madhu's Perspective</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Featured Communities -->
+<section class="section communities-preview" aria-labelledby="communities-title">
+  <div class="container">
+    <div class="split-heading">
+      <div>
+        <p class="eyebrow">Featured Communities</p>
+        <h2 id="communities-title">Find the Place That Fits the Life You Are Building</h2>
+      </div>
+      <div>
+        <p>Consumer-first community guides will combine lifestyle context, local market information, and a thoughtful path to available homes.</p>
+        <a href="/communities" class="text-link">Explore all communities <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="community-preview-grid">
+      {% for region in regions %}
+      <a class="community-preview-card" href="/communities#{{ region.slug }}">
+        <div class="community-image-placeholder" role="img" aria-label="Approved local photography pending for {{ region.name }}">
+          <span>Local photography pending approval</span>
+        </div>
+        <div class="community-preview-copy">
+          <strong>{{ region.name }}</strong>
+          <span>Explore communities <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 7. Featured Properties -->
+<section class="section properties-preview" aria-labelledby="properties-title">
+  <div class="container integration-panel">
+    <div>
+      <p class="eyebrow">Featured Properties</p>
+      <h2 id="properties-title">A Curated View of Bay Area Homes</h2>
+      <p>Verified property search and featured listings will appear here through the approved MLS or IDX provider.</p>
+    </div>
+    <a class="btn btn-outline" href="/listings">Explore Featured Properties</a>
+  </div>
+</section>
+
+<!-- 8. Testimonials -->
+<section class="testimonial-preview" aria-labelledby="testimonial-title" hidden>
+  <h2 id="testimonial-title">Testimonials</h2>
+</section>
+
+<!-- 9. Tools and Resources -->
+<section class="section resources-preview" aria-labelledby="resources-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Tools and Resources</p>
+      <h2 id="resources-title">Useful Support for Your Next Decision</h2>
+    </div>
+    <div class="link-card-grid link-card-grid--three">
+      {{ link_card('Financing', 'Connect with approved financing resources through RE Mortgage.', '/financing', 'Explore financing') }}
+      {{ link_card('Home Valuation', 'Begin a property-specific conversation about your home and timing.', '/home-valuation', 'Request a valuation') }}
+      {{ link_card('Buyer and Seller Resources', 'Access practical guidance for preparing, comparing, and moving forward.', '/tools-resources', 'View resources') }}
+    </div>
+  </div>
+</section>
+
+<!-- 10. Start the Conversation -->
+<section class="home-final-cta" aria-labelledby="conversation-title">
+  <div class="container home-final-cta-inner">
+    <figure class="home-final-cta-photo">
+      <img src="/static/images/madhu-white-blazer-house-key.jpeg" alt="Madhu Sarkar holding a house key" width="1254" height="1254" loading="lazy" decoding="async">
+    </figure>
+    <div class="home-final-cta-content">
+      <div>
+        <p class="eyebrow">Start the Conversation</p>
+        <h2 id="conversation-title">Your Next Decision Deserves a Thoughtful First Conversation</h2>
+        <p>Share what you are considering, what matters most, and where you need clarity.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="/contact">Work with Madhu</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

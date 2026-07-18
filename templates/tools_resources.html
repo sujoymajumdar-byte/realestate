@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Tools and Resources | Homes by Madhu{% endblock %}
+{% block meta_description %}Practical resources to help Bay Area buyers and homeowners prepare for informed real estate decisions.{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--foundation tools-hero">
+  <div class="container page-hero-content">
+    <p class="eyebrow">Tools and Resources</p>
+    <h1>Plan with Greater Clarity</h1>
+    <p>Use these resources as a starting point, then connect with the appropriate real estate or financing professional for guidance specific to your situation.</p>
+  </div>
+</section>
+
+<section class="section calculator-section" aria-labelledby="mortgage-calculator-title">
+  <div class="container calculator-layout">
+    <div class="calculator-intro">
+      <p class="eyebrow">Planning Tool</p>
+      <h2 id="mortgage-calculator-title">Mortgage Calculator</h2>
+      <p>Explore an estimated monthly payment using your own assumptions. The calculation runs entirely in your browser and does not send or store your information.</p>
+      <p class="calculator-disclosure">Results are estimates only and do not represent a loan offer, approval, rate quote, tax assessment, insurance quote, or financial advice. Consult qualified professionals before making a financial decision.</p>
+    </div>
+
+    <div class="mortgage-calculator" data-mortgage-calculator>
+      <form class="mortgage-form" id="mortgageCalculatorForm">
+        <div class="calculator-fields">
+          <div class="form-group">
+            <label for="homePrice">Home price</label>
+            <div class="input-affix"><span aria-hidden="true">$</span><input id="homePrice" name="home_price" type="number" min="0" step="1000" value="1000000" required></div>
+          </div>
+          <div class="form-group">
+            <label for="downPayment">Down payment</label>
+            <div class="input-affix input-affix--suffix"><input id="downPayment" name="down_payment_percent" type="number" min="0" max="100" step="0.1" value="20" required><span aria-hidden="true">%</span></div>
+            <small id="downPaymentAmount">$200,000</small>
+          </div>
+          <div class="form-group">
+            <label for="interestRate">Annual interest rate</label>
+            <div class="input-affix input-affix--suffix"><input id="interestRate" name="interest_rate" type="number" min="0" max="30" step="0.01" placeholder="Enter a rate" required><span aria-hidden="true">%</span></div>
+          </div>
+          <div class="form-group">
+            <label for="loanTerm">Loan term</label>
+            <select id="loanTerm" name="loan_term">
+              <option value="30">30 years</option>
+              <option value="20">20 years</option>
+              <option value="15">15 years</option>
+              <option value="10">10 years</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="propertyTax">Annual property tax</label>
+            <div class="input-affix input-affix--suffix"><input id="propertyTax" name="property_tax_percent" type="number" min="0" max="10" step="0.01" value="0"><span aria-hidden="true">%</span></div>
+          </div>
+          <div class="form-group">
+            <label for="homeInsurance">Annual homeowners insurance</label>
+            <div class="input-affix"><span aria-hidden="true">$</span><input id="homeInsurance" name="home_insurance" type="number" min="0" step="100" value="0"></div>
+          </div>
+          <div class="form-group">
+            <label for="hoaDues">Monthly HOA dues</label>
+            <div class="input-affix"><span aria-hidden="true">$</span><input id="hoaDues" name="hoa_dues" type="number" min="0" step="10" value="0"></div>
+          </div>
+          <div class="form-group">
+            <label for="monthlyPmi">Monthly PMI</label>
+            <div class="input-affix"><span aria-hidden="true">$</span><input id="monthlyPmi" name="monthly_pmi" type="number" min="0" step="10" value="0"></div>
+          </div>
+        </div>
+        <p class="form-error" id="mortgageCalculatorError" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Calculate Payment</button>
+      </form>
+
+      <section class="mortgage-results" aria-labelledby="payment-estimate-title" aria-live="polite">
+        <p class="eyebrow">Estimated Payment</p>
+        <h3 id="payment-estimate-title"><span id="totalMonthlyPayment">$0</span><small> per month</small></h3>
+        <dl class="payment-breakdown">
+          <div><dt>Principal and interest</dt><dd id="principalInterest">$0</dd></div>
+          <div><dt>Property tax</dt><dd id="monthlyTax">$0</dd></div>
+          <div><dt>Homeowners insurance</dt><dd id="monthlyInsurance">$0</dd></div>
+          <div><dt>HOA dues</dt><dd id="monthlyHoa">$0</dd></div>
+          <div><dt>PMI</dt><dd id="pmiPayment">$0</dd></div>
+        </dl>
+        <div class="loan-summary">
+          <span>Estimated loan amount</span>
+          <strong id="loanAmount">$800,000</strong>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="home-final-cta" aria-labelledby="tools-conversation-title">
+  <div class="container home-final-cta-inner">
+    <div>
+      <p class="eyebrow">Personal Guidance</p>
+      <h2 id="tools-conversation-title">A Calculator Is Only the Beginning</h2>
+      <p>Discuss your real estate goals, timing, and next steps with Madhu.</p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="/contact">Start the Conversation</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/mortgage-calculator.js" defer></script>
+{% endblock %}
